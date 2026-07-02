@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Dashboard – SmartFarm</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar sf-navbar" style="z-index:1060">
+  <div class="container-fluid px-3">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm d-lg-none" id="sidebarToggleBtn" style="color:#fff;border:1px solid rgba(255,255,255,.3)"><i class="bi bi-list fs-5"></i></button>
+      <a class="navbar-brand" href="../index.html"><i class="bi bi-tree-fill" style="color:var(--accent)"></i> Smart<span class="leaf">Farm</span></a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="theme-toggle-btn" id="themeToggleBtn"><i class="bi bi-moon-fill" id="themeIcon"></i><span id="themeLabel">Dark Mode</span></button>
+      <div class="dropdown">
+        <button class="btn btn-sm d-flex align-items-center gap-2" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:50px" data-bs-toggle="dropdown">
+          <img src="https://randomuser.me/api/portraits/men/66.jpg" width="28" height="28" class="rounded-circle" alt="Buyer" />
+          <span class="d-none d-md-inline user-name-placeholder">Bob</span><i class="bi bi-chevron-down"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><span class="dropdown-item-text small text-muted-sf user-email-placeholder"></span></li><li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+          <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- INQUIRY MODAL -->
+<div class="modal fade" id="inquiryModal" tabindex="-1">
+  <div class="modal-dialog"><div class="modal-content" style="background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px">
+    <div class="modal-header" style="border-color:var(--card-border)"><h5 class="modal-title" style="color:var(--text-main)"><i class="bi bi-chat-dots me-2 text-primary-sf"></i>Contact Farmer</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <form id="inquiryForm" class="sf-form">
+        <div class="mb-3"><label class="form-label">To (Farmer)</label><input type="text" class="form-control" value="Rajesh Kumar" readonly /></div>
+        <div class="mb-3"><label class="form-label">Regarding Product</label><input type="text" class="form-control" placeholder="e.g. Premium Wheat — 200kg" /></div>
+        <div class="mb-3"><label class="form-label">Message</label><textarea class="form-control" rows="4" placeholder="Hi, I am interested in your produce. Could you please share more details about..."></textarea></div>
+        <button type="submit" class="btn btn-primary-sf w-100"><i class="bi bi-send me-2"></i>Send Inquiry</button>
+      </form>
+    </div>
+  </div></div>
+</div>
+
+<!-- OFFCANVAS -->
+<div class="offcanvas offcanvas-start" id="sidebarOffcanvas" style="width:260px">
+  <div class="offcanvas-header"><h6 class="offcanvas-title">🛒 Buyer</h6><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-body p-0"><nav class="sidebar-nav"><ul class="nav flex-column">
+    <li class="nav-item"><a class="nav-link active" href="#marketplace"><i class="bi bi-shop"></i>Marketplace</a></li>
+    <li class="nav-item"><a class="nav-link" href="#orders"><i class="bi bi-receipt"></i>My Orders</a></li>
+    <li class="nav-item"><a class="nav-link" href="#wishlist"><i class="bi bi-heart"></i>Wishlist</a></li>
+    <li class="nav-item"><a class="nav-link" href="#payments"><i class="bi bi-credit-card"></i>Payments</a></li>
+  </ul></nav></div>
+</div>
+
+<div class="dashboard-wrapper">
+  <aside class="sf-sidebar d-none d-lg-flex flex-column">
+    <div class="sidebar-brand">🛒 Buyer Panel</div>
+    <nav class="sidebar-nav"><ul class="nav flex-column">
+      <li class="nav-item"><a class="nav-link active" href="#marketplace"><i class="bi bi-shop"></i>Browse Marketplace</a></li>
+      <li class="nav-item"><a class="nav-link" href="#orders"><i class="bi bi-receipt"></i>My Orders</a></li>
+      <li class="nav-item"><a class="nav-link" href="#wishlist"><i class="bi bi-heart"></i>Wishlist</a></li>
+      <li class="nav-item"><a class="nav-link" href="#payments"><i class="bi bi-credit-card"></i>Payment History</a></li>
+      <li class="nav-item mt-3"><a class="nav-link text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i>Logout</a></li>
+    </ul></nav>
+  </aside>
+
+  <main class="dashboard-content">
+    <div class="dashboard-topbar">
+      <div>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb mb-1"><li class="breadcrumb-item"><a href="../index.html">Home</a></li><li class="breadcrumb-item active">Buyer Dashboard</li></ol></nav>
+        <h4><i class="bi bi-cart3 me-2" style="color:var(--primary)"></i>Buyer Dashboard</h4>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9"><i class="bi bi-bag-check-fill" style="color:#2d7a3a"></i></div><div><div class="stat-val">12</div><div class="stat-label">Total Orders</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon" style="background:#fff3cd"><i class="bi bi-currency-rupee" style="color:#7d5a00"></i></div><div><div class="stat-val">₹42,500</div><div class="stat-label">Total Spent</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon" style="background:#cce5ff"><i class="bi bi-heart-fill" style="color:#0056b3"></i></div><div><div class="stat-val">5</div><div class="stat-label">Wishlist Items</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon" style="background:#d4edda"><i class="bi bi-truck" style="color:#155724"></i></div><div><div class="stat-val">2</div><div class="stat-label">Active Deliveries</div></div></div></div>
+    </div>
+
+    <!-- Marketplace -->
+    <div class="sf-card mb-4" id="marketplace">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h5 class="mb-0" style="font-family:'Poppins',sans-serif;font-weight:700"><i class="bi bi-shop me-2 text-primary-sf"></i>Browse Farm Produce</h5>
+        <div class="d-flex gap-2">
+          <input type="text" class="form-control form-control-sm" placeholder="🔍 Search produce..." style="width:180px;border-radius:8px;background:var(--input-bg);color:var(--text-main);border-color:var(--input-border)" />
+          <select class="form-select form-select-sm" style="width:140px;border-radius:8px;background:var(--input-bg);color:var(--text-main);border-color:var(--input-border)">
+            <option>All Categories</option><option>Grains</option><option>Vegetables</option><option>Fruits</option><option>Pulses</option>
+          </select>
+        </div>
+      </div>
+      <div class="row g-3">
+        <!-- Product Cards -->
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=400&q=70" alt="Wheat" />
+            <div class="product-card-body">
+              <h6 class="fw-bold mb-1" style="color:var(--text-main)">Premium Wheat</h6>
+              <div class="text-muted-sf small mb-1">👨‍🌾 Rajesh Kumar · Punjab</div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong style="color:var(--primary);font-size:1.1rem">₹28/kg</strong>
+                <small class="text-muted-sf">500 kg avail.</small>
+              </div>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-primary-sf flex-fill add-to-cart" data-product="Premium Wheat" style="font-size:.78rem">🛒 Cart</button>
+                <button class="btn btn-sm btn-outline-secondary add-to-wishlist" data-product="Premium Wheat" style="border-radius:8px"><i class="bi bi-heart"></i></button>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#inquiryModal" style="border-radius:8px"><i class="bi bi-chat-dots"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400&q=70" alt="Rice" />
+            <div class="product-card-body">
+              <h6 class="fw-bold mb-1" style="color:var(--text-main)">Basmati Rice</h6>
+              <div class="text-muted-sf small mb-1">👨‍🌾 Sunita Devi · Haryana</div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong style="color:var(--primary);font-size:1.1rem">₹55/kg</strong>
+                <small class="text-muted-sf">200 kg avail.</small>
+              </div>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-primary-sf flex-fill add-to-cart" data-product="Basmati Rice" style="font-size:.78rem">🛒 Cart</button>
+                <button class="btn btn-sm btn-outline-secondary add-to-wishlist" data-product="Basmati Rice" style="border-radius:8px"><i class="bi bi-heart"></i></button>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#inquiryModal" style="border-radius:8px"><i class="bi bi-chat-dots"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&q=70" alt="Vegetables" />
+            <div class="product-card-body">
+              <h6 class="fw-bold mb-1" style="color:var(--text-main)">Mixed Vegetables</h6>
+              <div class="text-muted-sf small mb-1">👨‍🌾 Anita Rao · Karnataka</div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong style="color:var(--primary);font-size:1.1rem">₹18/kg</strong>
+                <small class="text-muted-sf">80 kg avail.</small>
+              </div>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-primary-sf flex-fill add-to-cart" data-product="Mixed Vegetables" style="font-size:.78rem">🛒 Cart</button>
+                <button class="btn btn-sm btn-outline-secondary add-to-wishlist" data-product="Mixed Vegetables" style="border-radius:8px"><i class="bi bi-heart"></i></button>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#inquiryModal" style="border-radius:8px"><i class="bi bi-chat-dots"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-6">
+          <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1471194402529-8e0f5cf5b0b7?w=400&q=70" alt="Cotton" />
+            <div class="product-card-body">
+              <h6 class="fw-bold mb-1" style="color:var(--text-main)">Raw Cotton</h6>
+              <div class="text-muted-sf small mb-1">👨‍🌾 Geeta Sharma · Rajasthan</div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong style="color:var(--primary);font-size:1.1rem">₹65/kg</strong>
+                <small class="text-muted-sf">350 kg avail.</small>
+              </div>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-primary-sf flex-fill add-to-cart" data-product="Raw Cotton" style="font-size:.78rem">🛒 Cart</button>
+                <button class="btn btn-sm btn-outline-secondary add-to-wishlist" data-product="Raw Cotton" style="border-radius:8px"><i class="bi bi-heart"></i></button>
+                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#inquiryModal" style="border-radius:8px"><i class="bi bi-chat-dots"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- My Orders -->
+      <div class="col-lg-8" id="orders">
+        <div class="sf-card">
+          <h5 class="mb-3" style="font-family:'Poppins',sans-serif;font-weight:700"><i class="bi bi-receipt me-2 text-primary-sf"></i>My Orders</h5>
+          <div class="table-responsive sf-table">
+            <table class="table" id="orderTable">
+              <thead><tr><th>Order ID</th><th>Product</th><th>Farmer</th><th>Qty</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>#ORD-B001</td><td>Premium Wheat</td><td>Rajesh Kumar</td><td>200 kg</td><td>₹5,600</td><td>Jun 18</td><td><span class="badge bg-success">Delivered</span></td></tr>
+                <tr><td>#ORD-B002</td><td>Basmati Rice</td><td>Sunita Devi</td><td>100 kg</td><td>₹5,500</td><td>Jun 25</td><td><span class="badge bg-warning text-dark">Shipped</span></td></tr>
+                <tr><td>#ORD-B003</td><td>Raw Cotton</td><td>Geeta Sharma</td><td>50 kg</td><td>₹3,250</td><td>Jul 1</td><td><span class="badge bg-info text-dark">Processing</span></td></tr>
+                <tr><td>#ORD-B004</td><td>Mixed Vegetables</td><td>Anita Rao</td><td>30 kg</td><td>₹540</td><td>Jul 2</td><td><span class="badge bg-secondary">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wishlist & Payments -->
+      <div class="col-lg-4">
+        <div class="sf-card mb-4" id="wishlist">
+          <h5 class="mb-3" style="font-family:'Poppins',sans-serif;font-weight:700"><i class="bi bi-heart me-2" style="color:#dc3545"></i>Wishlist</h5>
+          <div class="d-flex align-items-center gap-3 mb-2 p-2 rounded-3" style="background:var(--bg-secondary)">
+            <img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=80&q=60" width="48" height="48" class="rounded-2" style="object-fit:cover" alt="Wheat" />
+            <div class="flex-fill"><div class="fw-600" style="color:var(--text-main);font-size:.88rem">Premium Wheat</div><div class="text-muted-sf small">₹28/kg</div></div>
+            <button class="btn btn-xs btn-primary-sf" style="font-size:.75rem;padding:3px 10px">Buy</button>
+          </div>
+          <div class="d-flex align-items-center gap-3 mb-2 p-2 rounded-3" style="background:var(--bg-secondary)">
+            <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=80&q=60" width="48" height="48" class="rounded-2" style="object-fit:cover" alt="Rice" />
+            <div class="flex-fill"><div class="fw-600" style="color:var(--text-main);font-size:.88rem">Basmati Rice</div><div class="text-muted-sf small">₹55/kg</div></div>
+            <button class="btn btn-xs btn-primary-sf" style="font-size:.75rem;padding:3px 10px">Buy</button>
+          </div>
+        </div>
+
+        <div class="sf-card" id="payments">
+          <h5 class="mb-3" style="font-family:'Poppins',sans-serif;font-weight:700"><i class="bi bi-credit-card me-2 text-primary-sf"></i>Payment History</h5>
+          <table class="table table-sm" style="color:var(--text-main);font-size:.85rem">
+            <thead><tr style="background:var(--bg-secondary)"><th>Date</th><th>Amount</th><th>Method</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Jun 18</td><td>₹5,600</td><td>UPI</td><td><span class="badge badge-healthy">Paid</span></td></tr>
+              <tr><td>Jun 25</td><td>₹5,500</td><td>Net Banking</td><td><span class="badge badge-healthy">Paid</span></td></tr>
+              <tr><td>Jul 1</td><td>₹3,250</td><td>UPI</td><td><span class="badge badge-risk">Pending</span></td></tr>
+              <tr><td>Jul 2</td><td>₹540</td><td>Card</td><td><span class="badge badge-risk">Pending</span></td></tr>
+            </tbody>
+          </table>
+          <div class="p-3 rounded-3 text-center" style="background:var(--bg-secondary)">
+            <div style="font-size:.8rem;color:var(--text-muted)">Total Spent This Month</div>
+            <div style="font-size:1.5rem;font-weight:800;color:var(--primary);font-family:'Poppins',sans-serif">₹14,890</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

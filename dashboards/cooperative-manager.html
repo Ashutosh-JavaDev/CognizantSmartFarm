@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooperative Manager Dashboard – SmartFarm</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar sf-navbar" style="z-index:1060">
+  <div class="container-fluid px-3">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-sm d-lg-none" id="sidebarToggleBtn" style="color:#fff;border:1px solid rgba(255,255,255,.3)"><i class="bi bi-list fs-5"></i></button>
+      <a class="navbar-brand" href="../index.html"><i class="bi bi-tree-fill" style="color:var(--accent)"></i> Smart<span class="leaf">Farm</span></a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="theme-toggle-btn" id="themeToggleBtn"><i class="bi bi-moon-fill" id="themeIcon"></i><span id="themeLabel">Dark Mode</span></button>
+      <div class="dropdown">
+        <button class="btn btn-sm d-flex align-items-center gap-2" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:50px" data-bs-toggle="dropdown">
+          <img src="https://randomuser.me/api/portraits/women/22.jpg" width="28" height="28" class="rounded-circle" alt="Manager" />
+          <span class="d-none d-md-inline user-name-placeholder">Manager</span><i class="bi bi-chevron-down"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><span class="dropdown-item-text small text-muted-sf user-email-placeholder"></span></li><li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+          <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- OFFCANVAS -->
+<div class="offcanvas offcanvas-start" id="sidebarOffcanvas" style="width:260px">
+  <div class="offcanvas-header"><h6 class="offcanvas-title">🤝 Cooperative</h6><button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+  <div class="offcanvas-body p-0"><nav class="sidebar-nav"><ul class="nav flex-column">
+    <li class="nav-item"><a class="nav-link active" href="#members"><i class="bi bi-people"></i>Members</a></li>
+    <li class="nav-item"><a class="nav-link" href="#announcements"><i class="bi bi-megaphone"></i>Announcements</a></li>
+    <li class="nav-item"><a class="nav-link" href="#resources"><i class="bi bi-box-seam"></i>Resources</a></li>
+    <li class="nav-item"><a class="nav-link" href="#meetings"><i class="bi bi-calendar3"></i>Meetings</a></li>
+    <li class="nav-item"><a class="nav-link" href="#reports"><i class="bi bi-bar-chart"></i>Reports</a></li>
+  </ul></nav></div>
+</div>
+
+<div class="dashboard-wrapper">
+  <aside class="sf-sidebar d-none d-lg-flex flex-column">
+    <div class="sidebar-brand">🤝 Cooperative Panel</div>
+    <nav class="sidebar-nav"><ul class="nav flex-column">
+      <li class="nav-item"><a class="nav-link active" href="#members"><i class="bi bi-people"></i>Member Farmers</a></li>
+      <li class="nav-item"><a class="nav-link" href="#announcements"><i class="bi bi-megaphone"></i>Announcements</a></li>
+      <li class="nav-item"><a class="nav-link" href="#resources"><i class="bi bi-box-seam"></i>Resources</a></li>
+      <li class="nav-item"><a class="nav-link" href="#meetings"><i class="bi bi-calendar3"></i>Meetings</a></li>
+      <li class="nav-item"><a class="nav-link" href="#reports"><i class="bi bi-bar-chart"></i>Reports</a></li>
+      <li class="nav-item mt-3"><a class="nav-link text-danger" href="#" onclick="logout()"><i class="bi bi-box-arrow-right"></i>Logout</a></li>
+    </ul></nav>
+  </aside>
+
+  <main class="dashboard-content">
+    <div class="dashboard-topbar">
+      <div>
+        <nav aria-label="breadcrumb"><ol class="breadcrumb mb-1"><li class="breadcrumb-item"><a href="../index.html">Home</a></li><li class="breadcrumb-item active">Cooperative Manager</li></ol></nav>
+        <h4><i class="bi bi-people-fill me-2" style="color:var(--primary)"></i>Cooperative Manager Dashboard</h4>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon" style="background:#e8f5e9"><i class="bi bi-people-fill" style="color:#2d7a3a"></i></div><div><div class="stat-val">214</div><div class="stat-label">Total Members</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon" style="background:#fff3cd"><i class="bi bi-box-seam" style="color:#f0a500"></i></div><div><div class="stat-val">38</div><div class="stat-label">Resources Distributed</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon" style="background:#d4edda"><i class="bi bi-calendar-check" style="color:#155724"></i></div><div><div class="stat-val">6</div><div class="stat-label">Upcoming Meetings</div></div></div></div>
+      <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon" style="background:#cce5ff"><i class="bi bi-graph-up" style="color:#004085"></i></div><div><div class="stat-val">1,850t</div><div class="stat-label">Production (Month)</div></div></div></div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Member Table -->
+      <div class="col-12" id="members">
+        <div class="sf-card">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <h5 class="mb-0" style="font-family:'Poppins',sans-serif;font-weight:700"><i class="bi bi-people me-2 text-primary-sf"></i>Member Farmers</h5>
+            <input type="text" class="form-control form-control-sm" id="memberSearchInput" placeholder="🔍 Search members..." style="width:200px;border-radius:8px;background:var(--input-bg);color:var(--text-main);border-color:var(--input-border)" />
+          </div>
+          <div class="table-responsive sf-table">
+            <table class="table" id="memberTable">
+              <thead><tr><th>Farmer Name</th><th>Region</th><th>Crop Type</th><th>Land (acres)</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Rajesh Kumar</td><td>Punjab</td><td>Wheat</td><td>24</td><td><span class="badge badge-healthy">Active</span></td></tr>
+                <tr><td>Sunita Devi</td><td>Haryana</td><td>Rice</td><td>15</td><td><span class="badge badge-healthy">Active</span></td></tr>
+                <tr><td>Mohan Lal</td><td>UP</td><td>Sugarcane</td><td>30</td><td><span class="badge badge-risk">At Risk</span></td></tr>
+                <tr><td>Geeta Sharma</td><td>Rajasthan</td><td>Cotton</td><td>18</td><td><span class="badge badge-healthy">Active</span></td></tr>
+                <tr><td>Vijay Patil</td><td>Maharashtra</td><td>Soybean</td><td>22</td><td><span class="badge badge-critical">Inactive</span></td></tr>
+                <tr><td>Anita Rao</td><td>Karnataka</td><td>Maize</td><td>12</td><td><span class="badge badge-healthy">Active</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Announcements -->
+      <div class="col-lg-6" id="announcements">
+        <div class="sf-card h-100">
+          <h5 class="mb-3" style="font-family:'Poppins',sans-serif;font-weight:700"><i class="bi bi-megaphone me-2 text-primary-sf"></i>Announcements</h5>
+          <div id="announcementList">
+            <div class="sf-card mb-2 p-3" style="box-shadow:none;border:1px solid var(--card-border)">
+              <div class="d-flex justify-content-between"><strong style="color:var(--text-main)">Q3 Kharif Season Meeting</strong><small class="text-muted-sf">Jul 1, 2025</small></div>
+              <p class="mb-0 text-muted-sf small mt-1">All members must attend the quarterly review on 15 July at district hall.</p>
+            </div>
+            <div class="sf-card mb-2 p-3" style="box-shadow:none;border:1px solid var(--card-border)">
+              <div class="d-flex justify-content-between"><strong style="color:var(--text-main)">Fertiliser Distribution – July Batch</strong><small class="text-muted-sf">Jun 28, 2025</small></div>
+              <p class="mb-0 text-muted-sf small mt-1">Urea and DAP distribution starts July 5. Collect from cooperative store with membership card.</p>
+            </div>
+          </div>
+          <hr />
+          <form id="announcementForm" class="sf-form mt-2">
+            <div class="mb-2"><input type="text" class="form-control form-control-sm" id="annTitle" placeholder="Announcement title" required /></div>
+            <div class="mb-2"><textarea class="form-control form-control-sm" id="annBody" rows="2" placeholder="Details..."></textarea></div>
+            <button class="btn btn-sm btn-primary-sf"><i class="bi bi-plus-lg me-1"></i>Post Announcement</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Resources -->
+      <div class="col-lg-6" id="resources">
+        <div class="sf-card h-100">
+          <h5 class="mb-3" style="font-family:'Poppins',sans-serif;font-weight:700"><i class="bi bi-box-seam me-2 text-primary-sf"></i>Resource Distribution</h5>
+          <div class="table-responsive mb-3">
+            <table class="table table-sm" style="color:var(--text-main);font-size:.88rem">
+              <thead><tr style="background:var(--bg-secondary)"><th>Resource</th><th>Stock</th><th>Distributed</th><th>Remaining</th></tr></thead>
+              <tbody>
+                <tr><td>🌱 Wheat Seeds</td><td>500 kg</td><td>320 kg</td><td><span class="badge badge-risk">180 kg</span></td></tr>
+                <tr><td>🧪 Urea Fertiliser</td><td>1,200 kg</td><td>850 kg</td><td><span class="badge badge-healthy">350 kg</span></td></tr>
+                <tr><td>🚜 Tractor (Rental)</td><td>3 units</td><td>2 units</td><td><span class="badge badge-healthy">1 unit</span></td></tr>
+                <tr><td>💧 Irrigation Pipes</td><td>200 m</td><td>200 m</td><td><span class="badge badge-critical">Out of stock</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <form id="resourceForm" class="sf-form">
+            <div class="row g-2">
+              <div class="col-6"><select class="form-select form-select-sm" id="resType"><option value="">Resource type</option><option>Wheat Seeds</option><option>Urea Fertiliser</option><option>Tractor</option><option>Irrigation Pipes</option></select></div>
+              <div class="col-4"><input type="number" class="form-control form-control-sm" placeholder="Qty" /></div>
+              <div class="col-2"><button type="submit" class="btn btn-sm btn-primary-sf w-100">+</button></div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Meetings -->
+      <div class="col-lg-6" id="meetings">
+        <div class="sf-card h-100">
+          <h5 class="mb-3" style="font-family:'Poppins',sans-serif;font-weight:700"><i class="bi bi-calendar3 me-2 text-primary-sf"></i>Meeting Schedule</h5>
+          <ul class="list-unstyled">
+            <li class="d-flex align-items-start gap-3 mb-3 pb-3" style="border-bottom:1px solid var(--card-border)">
+              <div style="min-width:44px;height:44px;background:var(--primary);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:'Poppins',sans-serif">
+                <span style="font-size:.65rem;line-height:1">JUL</span><span style="font-size:1.1rem;font-weight:800;line-height:1.2">15</span>
+              </div>
+              <div><div class="fw-600" style="color:var(--text-main);font-family:'Poppins',sans-serif">Q3 Kharif Review</div><small class="text-muted-sf">District Hall, 10:00 AM • 214 members invited</small></div>
+            </li>
+            <li class="d-flex align-items-start gap-3 mb-3 pb-3" style="border-bottom:1px solid var(--card-border)">
+              <div style="min-width:44px;height:44px;background:var(--accent);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#1a2e1a;font-family:'Poppins',sans-serif">
+                <span style="font-size:.65rem;line-height:1">JUL</span><span style="font-size:1.1rem;font-weight:800;line-height:1.2">22</span>
+              </div>
+              <div><div class="fw-600" style="color:var(--text-main);font-family:'Poppins',sans-serif">Seed Distribution Planning</div><small class="text-muted-sf">Cooperative Office, 2:00 PM • Management only</small></div>
+            </li>
+            <li class="d-flex align-items-start gap-3">
+              <div style="min-width:44px;height:44px;background:var(--bg-secondary);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--text-main);font-family:'Poppins',sans-serif">
+                <span style="font-size:.65rem;line-height:1">AUG</span><span style="font-size:1.1rem;font-weight:800;line-height:1.2">05</span>
+              </div>
+              <div><div class="fw-600" style="color:var(--text-main);font-family:'Poppins',sans-serif">Annual General Meeting</div><small class="text-muted-sf">Town Hall, 9:00 AM • All stakeholders</small></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Reports -->
+      <div class="col-lg-6" id="reports">
+        <div class="sf-card h-100">
+          <h5 class="mb-3" style="font-family:'Poppins',sans-serif;font-weight:700"><i class="bi bi-bar-chart me-2 text-primary-sf"></i>Production Reports</h5>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1"><span style="color:var(--text-main);font-size:.88rem">Wheat</span><small class="text-muted-sf">680t / 800t</small></div>
+            <div class="progress sf-progress"><div class="progress-bar bg-success" style="width:85%"></div></div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1"><span style="color:var(--text-main);font-size:.88rem">Rice</span><small class="text-muted-sf">420t / 600t</small></div>
+            <div class="progress sf-progress"><div class="progress-bar bg-info" style="width:70%"></div></div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1"><span style="color:var(--text-main);font-size:.88rem">Cotton</span><small class="text-muted-sf">280t / 500t</small></div>
+            <div class="progress sf-progress"><div class="progress-bar bg-warning" style="width:56%"></div></div>
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1"><span style="color:var(--text-main);font-size:.88rem">Sugarcane</span><small class="text-muted-sf">470t / 450t</small></div>
+            <div class="progress sf-progress"><div class="progress-bar bg-success" style="width:100%"></div></div>
+          </div>
+          <div class="mt-3 p-3 rounded-3" style="background:var(--bg-secondary)">
+            <div class="row text-center g-2">
+              <div class="col-4"><div class="fw-700" style="color:var(--primary);font-family:'Poppins',sans-serif">+12%</div><small class="text-muted-sf">Membership Growth</small></div>
+              <div class="col-4"><div class="fw-700" style="color:var(--primary);font-family:'Poppins',sans-serif">₹2.4Cr</div><small class="text-muted-sf">Total Revenue</small></div>
+              <div class="col-4"><div class="fw-700" style="color:var(--primary);font-family:'Poppins',sans-serif">97%</div><small class="text-muted-sf">Collection Rate</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/script.js"></script>
+<script src="../js/dashboard.js"></script>
+</body>
+</html>

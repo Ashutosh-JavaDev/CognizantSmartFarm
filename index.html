@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartFarm – Intelligent Agricultural Management Platform</title>
+  <meta name="description" content="SmartFarm connects farmers, agronomists, field officers, cooperative managers, buyers and administrators to streamline modern agricultural management." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-lg sf-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <i class="bi bi-tree-fill" style="color:var(--accent)"></i>
+      Smart<span class="leaf">Farm</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto ms-3 gap-1">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#roles">Roles</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="theme-toggle-btn" id="themeToggleBtn">
+          <i class="bi bi-moon-fill" id="themeIcon"></i>
+          <span id="themeLabel">Dark Mode</span>
+        </button>
+        <a href="login.html" class="btn btn-outline-light btn-sm px-3 rounded-pill">Login</a>
+        <a href="register.html" class="btn btn-sm px-3 rounded-pill" style="background:var(--accent);color:#1a2e1a;font-weight:700;">Register</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero-section" id="home">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6" data-aos="fade-right">
+        <span class="hero-badge">🌾 Next-Gen AgriTech Platform</span>
+        <h1>Smart Farming<br>Starts <span style="color:var(--accent)">Here</span></h1>
+        <p class="mb-4">SmartFarm connects farmers, agronomists, field officers, cooperative managers, and buyers on one unified platform — driving productivity, transparency, and sustainable growth.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="login.html" class="btn btn-lg px-4 py-2 rounded-pill fw-700" style="background:var(--accent);color:#1a2e1a;font-weight:700;">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Get Started
+          </a>
+          <a href="register.html" class="btn btn-lg btn-outline-light px-4 py-2 rounded-pill">
+            <i class="bi bi-person-plus me-2"></i>Join Free
+          </a>
+        </div>
+        <div class="d-flex gap-4 mt-4">
+          <div style="color:rgba(255,255,255,0.8)"><span style="color:var(--accent);font-size:1.3rem;font-weight:800">500+</span><br><small>Active Farmers</small></div>
+          <div style="color:rgba(255,255,255,0.8)"><span style="color:var(--accent);font-size:1.3rem;font-weight:800">50+</span><br><small>Cooperatives</small></div>
+          <div style="color:rgba(255,255,255,0.8)"><span style="color:var(--accent);font-size:1.3rem;font-weight:800">98%</span><br><small>Satisfaction</small></div>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block text-center">
+        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=700&q=80" alt="Smart Farming" class="img-fluid rounded-4 shadow-lg" style="border:4px solid rgba(255,255,255,0.2)" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="py-5" id="about" style="background:var(--bg)">
+  <div class="container py-3">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=700&q=80" alt="About SmartFarm" class="img-fluid rounded-4 shadow" />
+      </div>
+      <div class="col-lg-6">
+        <span class="section-tag">About SmartFarm</span>
+        <h2 class="section-title">Connecting Agriculture's Entire Ecosystem</h2>
+        <p class="section-subtitle mb-4">SmartFarm is a comprehensive, role-based agricultural management platform built to digitise and streamline every step of the farming value chain — from soil to sale.</p>
+        <div class="d-flex gap-3 mb-3 align-items-start">
+          <div class="feature-icon-box" style="flex-shrink:0"><i class="bi bi-shield-check"></i></div>
+          <div><h6 class="fw-700 mb-1" style="color:var(--text-main)">Trusted by Cooperatives</h6><p class="text-muted-sf small mb-0">Over 50 cooperatives manage their entire membership, resources, and reporting from one dashboard.</p></div>
+        </div>
+        <div class="d-flex gap-3 mb-3 align-items-start">
+          <div class="feature-icon-box" style="flex-shrink:0"><i class="bi bi-graph-up-arrow"></i></div>
+          <div><h6 class="fw-700 mb-1" style="color:var(--text-main)">Data-Driven Decisions</h6><p class="text-muted-sf small mb-0">Real-time crop health tracking, soil data, and agronomist advisories help farmers increase yield by 30%.</p></div>
+        </div>
+        <div class="d-flex gap-3 align-items-start">
+          <div class="feature-icon-box" style="flex-shrink:0"><i class="bi bi-shop"></i></div>
+          <div><h6 class="fw-700 mb-1" style="color:var(--text-main)">Direct Farm-to-Buyer Market</h6><p class="text-muted-sf small mb-0">Farmers list produce directly — no middlemen, better prices, faster delivery.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROLES ============ -->
+<section class="py-5" id="roles" style="background:var(--bg-secondary)">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-tag">Platform Roles</span>
+      <h2 class="section-title">Six Roles, One Unified Platform</h2>
+      <p class="section-subtitle">Every stakeholder in the agricultural chain has their own tailored dashboard and tools.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="role-card">
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=70" alt="Admin" />
+          <div class="role-card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span style="font-size:1.4rem">🛡️</span>
+              <h5 class="mb-0">Administrator</h5>
+            </div>
+            <p>Manages platform users, roles, permissions, registrations, and system-wide activity logs.</p>
+            <a href="login.html" class="btn btn-sm btn-primary-sf">View Dashboard →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="role-card">
+          <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=70" alt="Cooperative Manager" />
+          <div class="role-card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span style="font-size:1.4rem">🤝</span>
+              <h5 class="mb-0">Cooperative Manager</h5>
+            </div>
+            <p>Oversees member farmers, resource distribution, announcements, meetings, and production reports.</p>
+            <a href="login.html" class="btn btn-sm btn-primary-sf">View Dashboard →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="role-card">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=70" alt="Agronomist" />
+          <div class="role-card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span style="font-size:1.4rem">🔬</span>
+              <h5 class="mb-0">Agronomist</h5>
+            </div>
+            <p>Monitors crop health, sends advisories, tracks soil/weather data, and manages field visit schedules.</p>
+            <a href="login.html" class="btn btn-sm btn-primary-sf">View Dashboard →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="role-card">
+          <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=70" alt="Farmer" />
+          <div class="role-card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span style="font-size:1.4rem">🌾</span>
+              <h5 class="mb-0">Farmer</h5>
+            </div>
+            <p>Manages farm overview, tracks crop health, lists produce, views orders, and receives expert notifications.</p>
+            <a href="login.html" class="btn btn-sm btn-primary-sf">View Dashboard →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="role-card">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=70" alt="Field Officer" />
+          <div class="role-card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span style="font-size:1.4rem">📋</span>
+              <h5 class="mb-0">Field Officer</h5>
+            </div>
+            <p>Conducts farm inspections, files reports, manages assigned tasks, and flags alerts for follow-up.</p>
+            <a href="login.html" class="btn btn-sm btn-primary-sf">View Dashboard →</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="role-card">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=70" alt="Buyer" />
+          <div class="role-card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span style="font-size:1.4rem">🛒</span>
+              <h5 class="mb-0">Buyer</h5>
+            </div>
+            <p>Browses the marketplace, buys directly from farmers, tracks orders, and manages payment history.</p>
+            <a href="login.html" class="btn btn-sm btn-primary-sf">View Dashboard →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section class="py-5" id="features" style="background:var(--bg)">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-tag">Platform Features</span>
+      <h2 class="section-title">Everything You Need to Farm Smarter</h2>
+      <p class="section-subtitle">From real-time crop monitoring to direct produce trading — SmartFarm covers it all.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="sf-card feature-card h-100">
+          <div class="feature-icon-box"><i class="bi bi-activity"></i></div>
+          <h5 class="fw-700 mb-2" style="color:var(--text-main)">Real-time Crop Monitoring</h5>
+          <p class="text-muted-sf small">Track crop health with live status badges, progress bars, and agronomist health scores across all farms.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="sf-card feature-card h-100">
+          <div class="feature-icon-box"><i class="bi bi-cart3"></i></div>
+          <h5 class="fw-700 mb-2" style="color:var(--text-main)">Farm-to-Buyer Marketplace</h5>
+          <p class="text-muted-sf small">Farmers list produce, buyers browse and order directly — eliminating costly middlemen and increasing profit margins.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="sf-card feature-card h-100">
+          <div class="feature-icon-box"><i class="bi bi-people-fill"></i></div>
+          <h5 class="fw-700 mb-2" style="color:var(--text-main)">Cooperative Management</h5>
+          <p class="text-muted-sf small">Manage member farmers, distribute seeds/fertilizers, post announcements, and track production reports.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="sf-card feature-card h-100">
+          <div class="feature-icon-box"><i class="bi bi-cloud-sun-fill"></i></div>
+          <h5 class="fw-700 mb-2" style="color:var(--text-main)">Weather & Soil Intelligence</h5>
+          <p class="text-muted-sf small">Integrated weather widgets and soil data cards give agronomists and farmers actionable environmental insights.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="sf-card feature-card h-100">
+          <div class="feature-icon-box"><i class="bi bi-clipboard2-check"></i></div>
+          <h5 class="fw-700 mb-2" style="color:var(--text-main)">Field Inspection System</h5>
+          <p class="text-muted-sf small">Field officers log inspections, submit findings, manage to-do lists, and flag urgent farm alerts — all in one place.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="sf-card feature-card h-100">
+          <div class="feature-icon-box"><i class="bi bi-lock-fill"></i></div>
+          <h5 class="fw-700 mb-2" style="color:var(--text-main)">Role-Based Access Control</h5>
+          <p class="text-muted-sf small">Admins control user roles and permissions. Each user sees only what's relevant to their work — secure and focused.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="stat-counter">
+          <span class="num counter-num" data-target="500" data-suffix="+">500+</span>
+          <span class="lbl">Active Farmers</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-counter">
+          <span class="num counter-num" data-target="52" data-suffix="+">52+</span>
+          <span class="lbl">Cooperatives</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-counter">
+          <span class="num counter-num" data-target="1200" data-suffix="+">1200+</span>
+          <span class="lbl">Crop Reports Filed</span>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-counter">
+          <span class="num counter-num" data-target="98" data-suffix="%">98%</span>
+          <span class="lbl">Farmer Satisfaction</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="py-5" style="background:var(--bg-secondary)">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="section-tag">Testimonials</span>
+      <h2 class="section-title">Trusted by the Community</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="bi bi-quote"></i></div>
+          <p style="color:var(--text-main)" class="mb-3">"SmartFarm transformed how I manage my 50-acre farm. Crop health alerts from my agronomist arrive instantly — I've cut losses by 40%."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" class="rounded-circle" width="44" height="44" alt="Farmer" />
+            <div><div class="fw-700" style="color:var(--text-main);font-size:.9rem">Rajesh Kumar</div><div class="text-muted-sf small">Wheat Farmer, Punjab</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="bi bi-quote"></i></div>
+          <p style="color:var(--text-main)" class="mb-3">"Managing 200 member farmers was chaotic before SmartFarm. Now our resource distribution and meetings are completely digital."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://randomuser.me/api/portraits/women/45.jpg" class="rounded-circle" width="44" height="44" alt="Manager" />
+            <div><div class="fw-700" style="color:var(--text-main);font-size:.9rem">Sunita Devi</div><div class="text-muted-sf small">Cooperative Manager, Haryana</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="testimonial-card">
+          <div class="quote-icon"><i class="bi bi-quote"></i></div>
+          <p style="color:var(--text-main)" class="mb-3">"As a buyer, I love sourcing directly from verified farmers. Fresh produce, fair prices, and full traceability — it's a game changer."</p>
+          <div class="d-flex align-items-center gap-3">
+            <img src="https://randomuser.me/api/portraits/men/67.jpg" class="rounded-circle" width="44" height="44" alt="Buyer" />
+            <div><div class="fw-700" style="color:var(--text-main);font-size:.9rem">Arjun Mehta</div><div class="text-muted-sf small">Produce Buyer, Delhi</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="py-5" style="background:linear-gradient(135deg,var(--primary),var(--primary-dark))">
+  <div class="container text-center py-3">
+    <h2 class="section-title" style="color:#fff">Ready to Modernise Your Farm?</h2>
+    <p style="color:rgba(255,255,255,0.85)" class="mb-4">Join thousands of farmers, officers, and buyers already using SmartFarm.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="register.html" class="btn btn-lg px-5 rounded-pill fw-700" style="background:var(--accent);color:#1a2e1a">Get Started Free</a>
+      <a href="login.html" class="btn btn-lg btn-outline-light px-5 rounded-pill">Sign In</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="sf-footer" id="contact">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <h5><i class="bi bi-tree-fill me-2" style="color:var(--accent)"></i>SmartFarm</h5>
+        <p style="color:rgba(255,255,255,0.65);font-size:.9rem" class="mt-2">A digital agricultural management platform empowering every stakeholder — from soil to sale.</p>
+        <div class="d-flex gap-3 mt-3">
+          <a href="#" class="fs-5"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="fs-5"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="fs-5"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h5>Platform</h5>
+        <ul class="list-unstyled mt-2">
+          <li class="mb-1"><a href="#features">Features</a></li>
+          <li class="mb-1"><a href="#roles">Roles</a></li>
+          <li class="mb-1"><a href="login.html">Login</a></li>
+          <li class="mb-1"><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h5>Dashboards</h5>
+        <ul class="list-unstyled mt-2">
+          <li class="mb-1"><a href="dashboards/admin.html">Admin</a></li>
+          <li class="mb-1"><a href="dashboards/farmer.html">Farmer</a></li>
+          <li class="mb-1"><a href="dashboards/agronomist.html">Agronomist</a></li>
+          <li class="mb-1"><a href="dashboards/buyer.html">Buyer</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4 col-md-4">
+        <h5>Contact</h5>
+        <ul class="list-unstyled mt-2" style="color:rgba(255,255,255,0.7);font-size:.9rem">
+          <li class="mb-2"><i class="bi bi-geo-alt me-2" style="color:var(--accent)"></i>123 AgriPark, Green Valley, India</li>
+          <li class="mb-2"><i class="bi bi-envelope me-2" style="color:var(--accent)"></i>support@smartfarm.com</li>
+          <li class="mb-2"><i class="bi bi-telephone me-2" style="color:var(--accent)"></i>+91 98765 43210</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 SmartFarm Management System. All rights reserved. | Built for Final Year Project Demo</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
